@@ -333,8 +333,13 @@ class SmartHomePantryCard extends HTMLElement {
 
     const hero = this._el("div", {background:"linear-gradient(135deg,#5b6df0 0%,#7c4dff 100%)", color:"#fff", padding:"18px 18px 22px", borderRadius:"16px 16px 0 0"});
 
-    const h2 = this._el("h2", {margin:"0 0 14px", fontSize:"20px", fontWeight:"700", display:"flex", alignItems:"center", gap:"8px"}, {text:this._t("title")});
-    hero.appendChild(h2);
+    const header=this._el("div",{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"14px"});
+    const h2=this._el("h2",{margin:"0",fontSize:"20px",fontWeight:"700",display:"flex",alignItems:"center",gap:"8px"}, {text:this._t("title")});
+    const addBtn=this._el("button",{width:"44px",height:"44px",border:"none",borderRadius:"50%",background:"rgba(255,255,255,.18)",color:"#fff",fontSize:"30px",lineHeight:"1",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"},{text:"+",on:{click:()=>this._openManualModal()}});
+    addBtn.title=this._t("btn_manual");
+    addBtn.setAttribute("aria-label",this._t("btn_manual"));
+    header.appendChild(h2); header.appendChild(addBtn);
+    hero.appendChild(header);
     const stats = this._el("div", {display:"flex", gap:"10px"});
     const mkStat=(n,l,bg)=>{
       const s=this._el("div",{flex:"1", background:bg, borderRadius:"12px", padding:"12px 8px", textAlign:"center"});
